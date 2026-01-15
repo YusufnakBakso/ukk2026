@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id         Int       @id @default(autoincrement())
+  kode_role  String    @unique @db.VarChar(20)
+  nama_role  String    @db.VarChar(50)
+  deskripsi  String?
+  is_active  Boolean?  @default(true)
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+  users      User[]
+
+  @@map("roles")
+}
+
+model User {
+  id                          Int           @id @default(autoincrement()) @map("id_user")
+  nama                        String        @db.VarChar(100)
+  email                       String        @unique @db.VarChar(100)
+  password                    String
+  role_id                     Int           @map("id_role")
+  is_active                   Boolean?      @default(true)
+  created_at                  DateTime?     @default(now()) @db.Timestamp(6)
+  telepon                     String?       @db.VarChar(20)
+  alamat                      String?
+  logActivity                 LogActivity[]
+  peminjaman_sebagai_peminjam Peminjaman[]  @relation("PeminjamRelation")
+  peminjaman_sebagai_petugas  Peminjaman[]  @relation("PetugasRelation")
+  role                        Role          @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("users")
+}
+
+model Kategori {
+  id            Int      @id @default(autoincrement())
+  nama_kategori String   @db.VarChar(100)
+  barang        Barang[]
+
+  @@map("kategori")
+}
+
+model Barang {
+  id                Int                @id @default(autoincrement())
+  nama_barang       String             @db.VarChar(150)
+  kategori_id       Int?
+  stok              Int
+  denda_per_hari    Int                @default(0)
+  foto_barang       String?
+  created_at        DateTime?          @default(now()) @db.Timestamp(6)
+  deskripsi         String?
+  kategori          Kategori?          @relation(fields: [kategori_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  peminjaman_detail PeminjamanDetail[]
+
+  @@map("barang")
+}
+
+model Peminjaman {
+  id                  Int                @id @default(autoincrement())
+  peminjam_id         Int?
+  petugas_id          Int?
+  tanggal_pinjam      DateTime           @db.Date
+  tanggal_jatuh_tempo DateTime           @db.Date
+  tanggal_kembali     DateTime?          @db.Date
+  total_denda         Int?               @default(0)
+  status              String?            @default("dipinjam") @db.VarChar(20)
+  peminjam            User?              @relation("PeminjamRelation", fields: [peminjam_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  petugas             User?              @relation("PetugasRelation", fields: [petugas_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  peminjaman_detail   PeminjamanDetail[]
+
+  @@map("peminjaman")
+}
+
+model PeminjamanDetail {
+  id            Int         @id @default(autoincrement())
+  peminjaman_id Int?
+  barang_id     Int?
+  jumlah        Int
+  barang        Barang?     @relation(fields: [barang_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  peminjaman    Peminjaman? @relation(fields: [peminjaman_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("peminjaman_detail")
+}
+
+model LogActivity {
+  id         Int      @id @default(autoincrement())
+  user_id    Int      @map("id_user")
+  aktivitas  String   @map("aksi") @db.VarChar(50)
+  deskripsi  String?  @map("keterangan")
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("log_aktivitas")
+}

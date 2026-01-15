@@ -1,0 +1,226 @@
+<mxfile host="app.diagrams.net" modified="2026-01-15T04:49:00.000Z" agent="Claude AI" version="22.0.0">
+  <diagram id="peminjaman-flow" name="Flowchart Peminjaman Alat">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="FLOWCHART PROSES PEMINJAMAN ALAT" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e3a5f;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="400" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Start -->
+        <mxCell id="start" value="MULAI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="80" width="100" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Login -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="start" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 1: Login -->
+        <mxCell id="p1" value="Login sebagai&#xa;Peminjam" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="160" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Katalog -->
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 2: Open Catalog -->
+        <mxCell id="p2" value="Buka Halaman&#xa;Katalog Barang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="240" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Select -->
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p2" target="io1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Input 1: Select Items -->
+        <mxCell id="io1" value="Pilih Barang &amp;&#xa;Tentukan Jumlah" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="515" y="320" width="170" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Stock Check -->
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="io1" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Decision 1: Stock Available -->
+        <mxCell id="d1" value="Stok&#xa;Tersedia?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="400" width="110" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow No - Stock Error -->
+        <mxCell id="a_no1" value="TIDAK" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;fontStyle=1;fontSize=10;" edge="1" parent="1" source="d1" target="p_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Error: Stock Not Available -->
+        <mxCell id="p_err" value="Tampilkan Pesan&#xa;&quot;Stok Tidak Cukup&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="415" width="150" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow back to select -->
+        <mxCell id="a_back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="p_err" target="io1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="345"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Arrow Yes - Continue -->
+        <mxCell id="a_yes1" value="YA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;fontStyle=1;fontSize=10;" edge="1" parent="1" source="d1" target="io2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Input 2: Date Selection -->
+        <mxCell id="io2" value="Input Tanggal Pinjam&#xa;&amp; Tanggal Kembali" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="415" width="180" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Submit -->
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="io2" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 3: Submit -->
+        <mxCell id="p3" value="Klik Tombol&#xa;&quot;Ajukan Peminjaman&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="500" width="160" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Create -->
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 4: System Creates -->
+        <mxCell id="p4" value="Sistem Membuat&#xa;Peminjaman&#xa;(Status: MENUNGGU)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="580" width="180" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Review -->
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 5: Admin Review -->
+        <mxCell id="p5" value="Petugas / Admin&#xa;Mereview Permintaan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="585" width="150" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Approval -->
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p5" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Decision 2: Approved -->
+        <mxCell id="d2" value="Disetujui?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="670" width="120" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow No - Rejected -->
+        <mxCell id="a_rej" value="TIDAK" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;fontStyle=1;fontSize=10;" edge="1" parent="1" source="d2" target="p_rej">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Rejected -->
+        <mxCell id="p_rej" value="Status: DITOLAK&#xa;(Peminjaman Dibatalkan)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="685" width="170" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow Yes - Approved -->
+        <mxCell id="a_app" value="YA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;fontStyle=1;fontSize=10;" edge="1" parent="1" source="d2" target="p_app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Approved -->
+        <mxCell id="p_app" value="Status: DIPINJAM&#xa;Stok Dikurangi&#xa;(Database Trigger)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="675" width="160" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to End from Rejected -->
+        <mxCell id="a_end1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_rej" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="770"/>
+              <mxPoint x="600" y="770"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Arrow to End from Approved -->
+        <mxCell id="a_end2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_app" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="770"/>
+              <mxPoint x="600" y="770"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- End -->
+        <mxCell id="end" value="SELESAI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="800" width="100" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Legend Box -->
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="200" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_title" value="KETERANGAN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="85" width="200" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg1" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="55" y="115" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1_txt" value="Mulai / Selesai" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="115" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="55" y="140" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2_txt" value="Proses" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="140" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg3" value="" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="50" y="165" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3_txt" value="Input / Output" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="165" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg4" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="55" y="190" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4_txt" value="Keputusan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="192" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="220" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5_txt" value="Proses Sistem" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="220" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="55" y="245" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg6_txt" value="Sukses" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="245" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

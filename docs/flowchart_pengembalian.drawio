@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net" modified="2026-01-15T04:54:00.000Z" agent="Claude AI" version="22.0.0">
+  <diagram id="pengembalian-flow" name="Flowchart Pengembalian Alat">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="927" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="FLOWCHART PROSES PENGEMBALIAN ALAT &amp; PERHITUNGAN DENDA" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1e3a5f;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Start -->
+        <mxCell id="start" value="MULAI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="80" width="100" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Login -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="start" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 1: Login -->
+        <mxCell id="p1" value="Login sebagai&#xa;Admin / Petugas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="160" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Page -->
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 2: Open Page -->
+        <mxCell id="p2" value="Buka Halaman&#xa;Pengembalian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="240" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Select -->
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p2" target="io1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Input 1: Select Loan -->
+        <mxCell id="io1" value="Pilih Peminjaman&#xa;yang akan Dikembalikan" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="505" y="320" width="190" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Click -->
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="io1" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 3: Click Return -->
+        <mxCell id="p3" value="Klik Tombol&#xa;&quot;Kembalikan&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="400" width="140" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Get Data -->
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Process 4: Get Due Date -->
+        <mxCell id="p4" value="Sistem Mengambil Data&#xa;Tanggal Jatuh Tempo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="515" y="480" width="170" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Check Late -->
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p4" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Decision 1: Late? -->
+        <mxCell id="d1" value="Tanggal Kembali &gt;&#xa;Tanggal Jatuh Tempo?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="560" width="150" height="90" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow No - On Time -->
+        <mxCell id="a_ontime" value="TIDAK&#xa;(Tepat Waktu)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;fontStyle=1;fontSize=9;" edge="1" parent="1" source="d1" target="p_ontime">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- On Time: No Penalty -->
+        <mxCell id="p_ontime" value="Denda = Rp 0&#xa;(Tidak Ada Denda)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="580" width="150" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow Yes - Late -->
+        <mxCell id="a_late" value="YA&#xa;(Terlambat)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;fontStyle=1;fontSize=9;" edge="1" parent="1" source="d1" target="p_calc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Calculate Days Late -->
+        <mxCell id="p_calc1" value="Hitung Hari Terlambat&#xa;= Tgl Kembali - Tgl Tempo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="580" width="180" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Calc Each -->
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_calc1" target="p_calc2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Calculate Each Item -->
+        <mxCell id="p_calc2" value="Untuk Setiap Barang:&#xa;Denda = Denda/Hari × Hari × Jumlah" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="660" width="200" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Total -->
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_calc2" target="p_total">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Total Penalty -->
+        <mxCell id="p_total" value="Total Denda =&#xa;Σ Denda Semua Barang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="740" width="170" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow merge from On Time -->
+        <mxCell id="a_merge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_ontime" target="p_update">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="830"/>
+              <mxPoint x="600" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Arrow merge from Total -->
+        <mxCell id="a_merge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_total" target="p_update">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="830"/>
+              <mxPoint x="600" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Update Status -->
+        <mxCell id="p_update" value="Update Status = &quot;DIKEMBALIKAN&quot;&#xa;Simpan Total Denda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="870" width="200" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Stock -->
+        <mxCell id="a9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_update" target="p_stock">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Restore Stock -->
+        <mxCell id="p_stock" value="Stok Barang Dikembalikan&#xa;(Database Trigger)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="950" width="180" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to Output -->
+        <mxCell id="a10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="p_stock" target="io2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Output: Show Info -->
+        <mxCell id="io2" value="Tampilkan Info Pengembalian&#xa;&amp; Total Denda" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1030" width="200" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrow to End -->
+        <mxCell id="a11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="io2" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- End -->
+        <mxCell id="end" value="SELESAI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1110" width="100" height="50" as="geometry"/>
+        </mxCell>
+        
+        <!-- Formula Box -->
+        <mxCell id="formula_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="200" height="150" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="formula_title" value="RUMUS PERHITUNGAN DENDA" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=1;fontColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="565" width="200" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="formula_text" value="Hari Terlambat =&#xa;Tgl Kembali - Tgl Jatuh Tempo&#xa;&#xa;Denda per Barang =&#xa;Denda/Hari × Hari × Jumlah&#xa;&#xa;Total Denda =&#xa;Σ (Denda per Barang)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="585" width="190" height="120" as="geometry"/>
+        </mxCell>
+        
+        <!-- Legend Box -->
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="200" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="legend_title" value="KETERANGAN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="85" width="200" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg1" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="55" y="115" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1_txt" value="Mulai / Selesai" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="115" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="55" y="140" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2_txt" value="Proses User" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="140" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg3" value="" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="50" y="165" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3_txt" value="Input / Output" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="165" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg4" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="55" y="190" width="30" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4_txt" value="Keputusan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="192" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="220" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5_txt" value="Proses Sistem" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="220" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="55" y="245" width="30" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg6_txt" value="Sukses" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="95" y="245" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

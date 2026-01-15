@@ -1,0 +1,111 @@
+/* ========================================
+   RESPONSIVE UTILITIES FOR INLINE STYLED PAGES
+   ======================================== */
+
+/* Container responsive */
+@media (max-width: 768px) {
+
+    /* Adjust max-width containers */
+    div[style*="maxWidth: '1400px'"],
+    div[style*="max-width: 1400px"] {
+        max-width: 100% !important;
+    }
+
+    /* Flex containers - wrap on mobile */
+    div[style*="display: 'flex'"],
+    div[style*="display: flex"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* Search inputs - full width on mobile */
+    input[style*="width: '280px'"],
+    input[style*="width: '320px'"],
+    input[style*="width: 280px"],
+    input[style*="width: 320px"] {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Buttons - stack on mobile */
+    div[style*="gap: '12px'"] button,
+    div[style*="gap: 12px"] button {
+        width: 100% !important;
+    }
+
+    /* Grid layouts - single column on mobile */
+    div[style*="display: 'grid'"],
+    div[style*="display: grid"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Padding adjustments */
+    div[style*="padding: '24px'"],
+    div[style*="padding: 24px"] {
+        padding: 1rem !important;
+    }
+
+    /* Font size adjustments */
+    h1[style*="fontSize: '24px'"],
+    h1[style*="font-size: 24px"] {
+        font-size: 1.25rem !important;
+    }
+
+    /* Table containers - horizontal scroll */
+    div[style*="overflow: 'hidden'"] table {
+        min-width: 600px;
+    }
+
+    /* Modal max-width */
+    div[style*="maxWidth: '500px'"],
+    div[style*="maxWidth: '600px'"],
+    div[style*="max-width: 500px"],
+    div[style*="max-width: 600px"] {
+        max-width: 95% !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Even smaller padding */
+    div[style*="padding: '24px'"],
+    div[style*="padding: 24px"] {
+        padding: 0.75rem !important;
+    }
+
+    /* Smaller fonts */
+    h1 {
+        font-size: 1.1rem !important;
+    }
+
+    p[style*="fontSize: '14px'"],
+    p[style*="font-size: 14px"] {
+        font-size: 0.85rem !important;
+    }
+
+    /* Buttons - smaller padding */
+    button {
+        padding: 0.625rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Input fields - smaller */
+    input,
+    select,
+    textarea {
+        padding: 0.625rem 0.875rem !important;
+        font-size: 0.875rem !important;
+    }
+}
+
+/* Touch-friendly for all interactive elements */
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    a,
+    input[type="button"],
+    input[type="submit"] {
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+}
